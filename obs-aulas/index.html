@@ -27,6 +27,7 @@
         <button class="dd-btn" id="aulasBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="aulasMenu">Aulas<span class="dd-cur" id="aulasCur"></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
         <div class="dd-menu" id="aulasMenu" hidden>
           <button class="tab" role="tab" data-tab="aula-1">Aula 01 <span class="prog"></span></button>
+          <button class="tab" role="tab" data-tab="aula-2">Aula 02 <span class="prog"></span></button>
         </div>
       </div>
     </nav>
@@ -39,14 +40,15 @@
 <!-- ============ INÍCIO ============ -->
 <section class="panel" id="inicio" data-panel="inicio">
   <div class="hero">
-    <div class="eyebrow">MBA AI Engineering &amp; Multi-agents · Módulo 4 · AI Operation · Prof. Gerson Carneiro · <span class="social"><a href="https://www.linkedin.com/in/gerson-carneiro/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a href="https://github.com/gersontpc" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="https://x.com/gersontpc" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a></span></div>
+    <div class="eyebrow">Prof. Gerson Carneiro · <span class="social"><a href="https://www.linkedin.com/in/gerson-carneiro/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a href="https://github.com/gersontpc" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="https://x.com/gersontpc" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a></span></div>
     <h1>Observability</h1>
     <p>Como saber se um sistema, ou um agente de IA, está rápido, saudável e entregando valor. A disciplina parte dos fundamentos (DevOps, SRE e os golden signals) e chega a métricas, KPIs, avaliações de modelos, dashboards e alertas. Cada tópico traz os slides do conceito e, logo abaixo, um exercício para fazer no GitHub Codespaces.</p>
   </div>
 
   <div class="section-label">Trilha da disciplina</div>
   <div class="roadmap">
-    <button data-go="aula-1"><span class="n">AULA 01</span><h3>Fundamentos de observabilidade</h3><p>SysAdmin → DevOps → SRE → Platform Engineering, SLA/SLO/SLI e error budget, os 4 golden signals, pilares e OpenTelemetry, Prometheus e PromQL, dashboard dos golden signals no Grafana e game day.</p></button>
+    <button data-go="aula-1"><span class="n">AULA 01</span><h3>Fundamentos de observabilidade</h3><p>SysAdmin → DevOps → SRE → Platform Engineering, SLA/SLO/SLI e error budget, monitoramento × observabilidade, os 4 golden signals, Single Pane of Glass e status page.</p></button>
+    <button data-go="aula-2"><span class="n">AULA 02</span><h3>Observabilidade na prática</h3><p>OpenTelemetry, métricas (Prometheus), logs (Loki) e traces (Tempo), dashboard dos golden signals no Grafana e game day com k6.</p></button>
   </div>
   <div class="section-label">Como praticar nesta disciplina</div>
   <div class="learn">
@@ -71,9 +73,9 @@
   <p class="home-lead">Os exercícios rodam no navegador, num ambiente Linux com Docker já instalado. Não é preciso instalar nada na sua máquina.</p>
   <div class="cs-steps">
     <div class="cs">
-      <span class="cs-n">1</span><h3>Crie o repositório e o codespace</h3>
-      <p>Em <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>, crie o repositório <code>observability-stack</code> com um README. Nele, clique em <b>Code → Codespaces → … → New with options</b> e escolha a máquina de <b>4 cores</b>.</p>
-      <p class="cs-tip">Cada aula ganha uma pasta no repositório (<code>aula-1</code>, <code>aula-2</code>…), commitada no fim do laboratório.</p>
+      <span class="cs-n">1</span><h3>Importe o repositório e crie o codespace</h3>
+      <p>Em <a href="https://github.com/new/import" target="_blank" rel="noopener">github.com/new/import</a>, importe <code>https://github.com/gersontpc/o11y-stack</code>, mantendo o nome <code>o11y-stack</code>. Na sua cópia, clique em <b>Code → Codespaces → … → New with options</b> e escolha a máquina de <b>4 cores</b>.</p>
+      <p class="cs-tip">Cada aula com laboratório ganha uma pasta no repositório (<code>aula-2</code>, <code>aula-3</code>…), commitada no fim do laboratório.</p>
     </div>
     <div class="cs">
       <span class="cs-n">2</span><h3>Valide o Docker</h3>
@@ -107,13 +109,16 @@ docker compose version</code></pre></div>
       <div class="tbl"><table>
         <thead><tr><th>Ferramenta</th><th>Aula</th><th>Para quê</th></tr></thead>
         <tbody>
-          <tr><td>Docker Compose</td><td>01</td><td>Subir a stack do laboratório</td></tr>
-          <tr><td>OpenTelemetry SDK (Python)</td><td>01</td><td>Instrumentar a API e criar métricas de negócio</td></tr>
-          <tr><td>Prometheus</td><td>01</td><td>Coletar e consultar métricas (PromQL)</td></tr>
-          <tr><td>Grafana</td><td>01</td><td>Dashboards dos golden signals</td></tr>
+          <tr><td>Docker Compose</td><td>02</td><td>Subir a stack do laboratório</td></tr>
+          <tr><td>OpenTelemetry SDK (Python)</td><td>02</td><td>Instrumentar a API e criar métricas de negócio</td></tr>
+          <tr><td>Prometheus</td><td>02</td><td>Coletar e consultar métricas (PromQL)</td></tr>
+          <tr><td>Grafana</td><td>02</td><td>Dashboards dos golden signals</td></tr>
+          <tr><td>Loki</td><td>02</td><td>Guardar e consultar logs (LogQL)</td></tr>
+          <tr><td>Tempo</td><td>02</td><td>Guardar e consultar traces (TraceQL)</td></tr>
+          <tr><td>k6</td><td>02</td><td>Gerar carga e provocar falhas</td></tr>
         </tbody>
       </table></div>
-      <p class="home-note">Versões fixadas: Prometheus v3.15.1, Grafana 13.1.10, OpenTelemetry SDK 1.45.2, FastAPI 0.164.0.</p>
+      <p class="home-note">Versões fixadas: Prometheus v3.15.1, Grafana 13.1.10, Loki 3.7.11, Tempo 3.1.1, k6 2.4.0, OpenTelemetry SDK 1.45.2, FastAPI 0.164.0.</p>
     </div>
   </div>
 
@@ -126,6 +131,9 @@ docker compose version</code></pre></div>
 <!--AULA-1-->
 <div data-aula="aulas/aula-1.html" hidden></div>
 <!--/AULA-1-->
+<!--AULA-2-->
+<div data-aula="aulas/aula-2.html" hidden></div>
+<!--/AULA-2-->
 </main>
 
 <div class="pres" id="pres" hidden role="dialog" aria-modal="true" aria-label="Modo apresentação">

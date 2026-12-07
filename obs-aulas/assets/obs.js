@@ -135,8 +135,8 @@
     panel.querySelectorAll('.aula-intro .slide').forEach(function(s){d.push({cls:'',html:'<div class="kicker">Roteiro da aula</div>'+s.outerHTML,t:'Roteiro da aula'})});
     panel.querySelectorAll('.topico').forEach(function(tp){
       var num=tp.querySelector('.topico-num').textContent,tt=tp.querySelector('.topico-head h2').textContent;
-      tp.querySelectorAll('.slide').forEach(function(s){d.push({cls:'',html:'<div class="kicker">'+num+' · '+tt+'</div>'+s.outerHTML,t:num+' · '+tt})});
-      tp.querySelectorAll('.lab').forEach(function(l){
+      tp.querySelectorAll('.slide, .lab').forEach(function(l){ /* na ordem da página */
+        if(l.matches('.slide')){d.push({cls:'',html:'<div class="kicker">'+num+' · '+tt+'</div>'+l.outerHTML,t:num+' · '+tt});return}
         var tag=l.querySelector('.lab-tag').textContent, ttl=l.querySelector('.lab-head h3').textContent;
         var goal=l.querySelector('.lab-goal')?l.querySelector('.lab-goal').textContent:'';
         var tm=l.querySelector('.lab-time')?l.querySelector('.lab-time').textContent:'';
