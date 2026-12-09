@@ -28,6 +28,7 @@
         <div class="dd-menu" id="aulasMenu" hidden>
           <button class="tab" role="tab" data-tab="aula-1">Aula 01 <span class="prog"></span></button>
           <button class="tab" role="tab" data-tab="aula-2">Aula 02 <span class="prog"></span></button>
+          <button class="tab" role="tab" data-tab="aula-3">Aula 03 <span class="prog"></span></button>
         </div>
       </div>
     </nav>
@@ -49,6 +50,7 @@
   <div class="roadmap">
     <button data-go="aula-1"><span class="n">AULA 01</span><h3>Fundamentos de observabilidade</h3><p>SysAdmin → DevOps → SRE → Platform Engineering, SLA/SLO/SLI e error budget, monitoramento × observabilidade, os 4 golden signals, Single Pane of Glass e status page.</p></button>
     <button data-go="aula-2"><span class="n">AULA 02</span><h3>Observabilidade na prática</h3><p>OpenTelemetry, métricas (Prometheus), logs (Loki) e traces (Tempo), dashboard dos golden signals no Grafana e game day com k6.</p></button>
+    <button data-go="aula-3"><span class="n">AULA 03</span><h3>Gestão de eventos e troubleshooting com IA</h3><p>Alertas do Grafana no Slack e investigação agêntica: GitHub Copilot e MCP analisam métricas, logs e traces e apontam a causa.</p></button>
   </div>
   <div class="section-label">Como praticar nesta disciplina</div>
   <div class="learn">
@@ -109,16 +111,19 @@ docker compose version</code></pre></div>
       <div class="tbl"><table>
         <thead><tr><th>Ferramenta</th><th>Aula</th><th>Para quê</th></tr></thead>
         <tbody>
-          <tr><td>Docker Compose</td><td>02</td><td>Subir a stack do laboratório</td></tr>
+          <tr><td>Docker Compose</td><td>02, 03</td><td>Subir a stack do laboratório</td></tr>
           <tr><td>OpenTelemetry SDK (Python)</td><td>02</td><td>Instrumentar a API e criar métricas de negócio</td></tr>
-          <tr><td>Prometheus</td><td>02</td><td>Coletar e consultar métricas (PromQL)</td></tr>
-          <tr><td>Grafana</td><td>02</td><td>Dashboards dos golden signals</td></tr>
-          <tr><td>Loki</td><td>02</td><td>Guardar e consultar logs (LogQL)</td></tr>
-          <tr><td>Tempo</td><td>02</td><td>Guardar e consultar traces (TraceQL)</td></tr>
-          <tr><td>k6</td><td>02</td><td>Gerar carga e provocar falhas</td></tr>
+          <tr><td>Prometheus</td><td>02, 03</td><td>Coletar e consultar métricas (PromQL)</td></tr>
+          <tr><td>Grafana</td><td>02, 03</td><td>Dashboards dos golden signals</td></tr>
+          <tr><td>Loki</td><td>02, 03</td><td>Guardar e consultar logs (LogQL)</td></tr>
+          <tr><td>Tempo</td><td>02, 03</td><td>Guardar e consultar traces (TraceQL)</td></tr>
+          <tr><td>k6</td><td>02, 03</td><td>Gerar carga e provocar falhas</td></tr>
+          <tr><td>Slack</td><td>03</td><td>Receber os alertas e as análises</td></tr>
+          <tr><td>GitHub Copilot</td><td>03</td><td>Investigar incidentes pelo chat</td></tr>
+          <tr><td>MCP do Grafana</td><td>03</td><td>Dar ao Copilot acesso à telemetria</td></tr>
         </tbody>
       </table></div>
-      <p class="home-note">Versões fixadas: Prometheus v3.15.1, Grafana 13.1.10, Loki 3.7.11, Tempo 3.1.1, k6 2.4.0, OpenTelemetry SDK 1.45.2, FastAPI 0.164.0.</p>
+      <p class="home-note">Versões fixadas: Prometheus v3.15.1, Grafana 13.1.10, Loki 3.7.11, Tempo 3.1.1, k6 2.4.0, MCP do Grafana 2.5.0, OpenTelemetry SDK 1.45.2, FastAPI 0.164.0.</p>
     </div>
   </div>
 
@@ -134,6 +139,9 @@ docker compose version</code></pre></div>
 <!--AULA-2-->
 <div data-aula="aulas/aula-2.html" hidden></div>
 <!--/AULA-2-->
+<!--AULA-3-->
+<div data-aula="aulas/aula-3.html" hidden></div>
+<!--/AULA-3-->
 </main>
 
 <div class="pres" id="pres" hidden role="dialog" aria-modal="true" aria-label="Modo apresentação">
